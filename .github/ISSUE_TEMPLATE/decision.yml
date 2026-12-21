@@ -1,0 +1,21 @@
+name: Decision
+description: A choice the team has to make
+labels: ["type: decision"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Each with what it costs and what it rules out.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: What we need to know first
