@@ -45,7 +45,9 @@ export function headerProblems(path, header) {
   }
   if (header.date && !/^\d{4}-\d{2}-\d{2}$/.test(header.date)) problems.push("date is not YYYY-MM-DD");
   if (header.summary?.length > 200) problems.push("summary is longer than 200 characters");
-  if (header.summary?.includes("|")) problems.push('summary contains "|", which breaks the index');
+  for (const key of ["title", "summary"]) {
+    if (header[key]?.includes("|")) problems.push(`${key} contains "|", which breaks the index`);
+  }
   if (section === "research" && !EVIDENCE.includes(header.evidence)) {
     problems.push(`research needs "evidence": ${EVIDENCE.join(", ")}`);
   }
@@ -57,8 +59,10 @@ export function headerProblems(path, header) {
 
 /** Relative link targets in a Markdown text, ignoring code blocks and inline code. */
 export function relativeLinks(text) {
-  const prose = text.replace(/^```[\s\S]*?^```/gm, "").replace(/`[^`\n]*`/g, "");
-  return [...prose.matchAll(/\]\(([^)\s]+)\)/g)]
+  const prose = text.replace(/^(`{3,}|~{3,})[\s\S]*?^\1/gm, "").replace(/`[^`\n]*`/g, "");
+  const inline = prose.matchAll(/\]\(<?([^)\s>]+)>?(?:\s+["'][^)]*)?\)/g);
+  const references = prose.matchAll(/^\[[^\]]+\]:\s*<?([^\s>]+)/gm);
+  return [...inline, ...references]
     .map((match) => match[1])
     .filter((target) => !/^([a-z]+:|#)/i.test(target));
 }
@@ -88,13 +92,17 @@ export function check(root, { write = false } = {}) {
   const problems = [];
   const docs = [];
   const numbers = new Map();
-  for (const path of markdownFiles(root).sort()) {
-    const text = readFileSync(join(root, path), "utf8").replaceAll("\r\n", "\n");
+  const checkLinks = (path, text) => {
     for (const target of relativeLinks(text)) {
       const file = decodeURI(target.split("#")[0]);
       if (!existsSync(resolve(root, dirname(path), file))) problems.push(`${path}: broken link ${target}`);
     }
-    if (!path.startsWith("docs/") || path === INDEX) continue;
+  };
+  for (const path of markdownFiles(root).sort()) {
+    if (path === INDEX) continue;
+    const text = readFileSync(join(root, path), "utf8").replaceAll("\r\n", "\n");
+    checkLinks(path, text);
+    if (!path.startsWith("docs/")) continue;
     if (!SECTIONS.some(([folder]) => dirname(path) === (folder ? `docs/${folder}` : "docs"))) {
       problems.push(`${path}: is in a folder the index does not know`);
       continue;
@@ -116,6 +124,7 @@ export function check(root, { write = false } = {}) {
   if (start < 0 || end < start) return [...problems, `${INDEX}: the index markers are missing`];
   const body = buildIndex(docs);
   const updated = `${index.slice(0, start + START.length)}\n\n${body ? `${body}\n\n` : ""}${index.slice(end)}`;
+  checkLinks(INDEX, write ? updated : index);
   if (updated !== index) {
     if (write) writeFileSync(join(root, INDEX), updated);
     else problems.push(`${INDEX}: the index is out of date, run "mise run docs"`);

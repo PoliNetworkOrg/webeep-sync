@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -62,6 +62,30 @@ test("reports duplicate decision numbers and broken links anywhere", () => {
       assert.match(problems, /number 0001 is also used/);
     },
   );
+});
+
+test("--write repairs the index after a document is renamed", () => {
+  withRepo({ "docs/product/old.md": doc() }, (root) => {
+    check(root, { write: true });
+    renameSync(join(root, "docs/product/old.md"), join(root, "docs/product/new.md"));
+    assert.match(check(root).join("\n"), /broken link product\/old\.md/);
+    assert.deepEqual(check(root, { write: true }), []);
+  });
+});
+
+test("rejects a title that would break the index table", () => {
+  withRepo({ "docs/product/a.md": doc({ title: "Desktop | Mobile" }) }, (root) => {
+    assert.match(check(root, { write: true }).join("\n"), /title contains "\|"/);
+  });
+});
+
+test("finds links with titles, angle brackets and references", () => {
+  const text = '[a](b.md "Title") [c](<d.md>) [e][ref]\n\n[ref]: f.md\n';
+  assert.deepEqual(relativeLinks(text), ["b.md", "d.md", "f.md"]);
+});
+
+test("ignores links inside longer and tilde fences", () => {
+  assert.deepEqual(relativeLinks("````md\n```\n[a](b.md)\n```\n````\n~~~\n[c](d.md)\n~~~\n"), []);
 });
 
 test("ignores external links, anchors and code", () => {
