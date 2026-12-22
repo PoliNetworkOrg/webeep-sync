@@ -1,0 +1,4 @@
+packages:
+  - "packages/*"
+  # Prototypes are here so that they can use packages/ui-shared. Nothing may depend on them.
+  - "prototypes/*"

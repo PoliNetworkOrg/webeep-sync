@@ -1,6 +1,7 @@
 # Toolchain for local development and CI: run `mise install`.
 [tools]
 node = "24.24.0"
+pnpm = "10.34.7" # keep in sync with packageManager in package.json
 rust = { version = "1.100.1", components = "rustfmt,clippy" }
 
 [tasks.docs]
@@ -15,4 +16,8 @@ run = [
   "cargo fmt --all --check",
   "cargo clippy --workspace --all-targets --locked -- -D warnings",
   "cargo test --workspace --locked",
+  "pnpm install --frozen-lockfile",
+  "pnpm lint",
+  "pnpm typecheck",
+  "pnpm test",
 ]
