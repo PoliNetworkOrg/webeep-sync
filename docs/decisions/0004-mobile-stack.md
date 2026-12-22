@@ -1,13 +1,13 @@
 ---
 title: 0004 Mobile on React Native with Expo
-status: proposed
-date: 2026-12-22
-summary: Build one mobile app for iOS and Android with React Native and Expo. The kickoff call leaned this way.
+status: accepted
+date: 2026-12-23
+summary: One mobile app for iOS and Android, built with React Native and Expo.
 ---
 
 # 0004 Mobile on React Native with Expo
 
-## Proposal
+## Decision
 
 One codebase in React Native, using Expo with development builds, because the app needs native code that Expo Go cannot
 load.

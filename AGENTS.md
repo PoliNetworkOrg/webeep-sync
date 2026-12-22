@@ -21,8 +21,8 @@ phase, so most of what the docs describe does not exist yet. "v1" always means t
 | `prototypes/` | Throwaway experiments, one folder each; never imported by product code |
 | `scripts/` | Repository tooling |
 
-`apps/`, `native/`, `packages/`, `fixtures/` and `crates/webeep-ffi/` are planned in the
-architecture docs. Create them with the first change that needs them, not before.
+The other folders named in the [architecture overview](docs/architecture/overview.md#parts) are planned. Create them with
+the first change that needs them, not before.
 
 ## Commands
 

@@ -1,13 +1,13 @@
 ---
 title: 0003 Desktop on Tauri, React and Rust
-status: proposed
-date: 2026-12-22
-summary: Build the desktop app with Tauri 2, a React UI and a Rust core. The kickoff call leaned this way.
+status: accepted
+date: 2026-12-23
+summary: The desktop app is built with Tauri 2, a React UI and a Rust core.
 ---
 
 # 0003 Desktop on Tauri, React and Rust
 
-## Proposal
+## Decision
 
 Tauri 2 for the shell, React for the UI, and `webeep-core` in Rust for everything else.
 

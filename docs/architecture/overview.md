@@ -10,7 +10,7 @@ summary: The parts of the system, what each one is responsible for, and what dep
 One core talks to WeBeep. Two apps show it through the same interface. File manager integrations can be added later
 without changing how the apps behave.
 
-This is the plan if the [prototypes](../roadmap.md#prototypes) pass. Nothing here is built yet.
+This is the plan if the [prototypes](../roadmap.md#prototypes) pass. Most of it is not built yet.
 
 ```
  Desktop UI (React)          Mobile UI (React Native)
