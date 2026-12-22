@@ -16,6 +16,7 @@ empty course and a file that never downloads. Add what you need in [mock-data.ts
 
 To use it in a prototype, give the prototype a `package.json` with
 `"dependencies": { "@webeep-sync/ui-shared": "workspace:*" }`, and run `pnpm install`. The package is plain TypeScript, with
-no build step.
+no build step, so an Expo app also needs `"allowImportingTsExtensions": true` in the `compilerOptions` of its
+`tsconfig.json`. Vite's templates already have it.
 
 Before you push, `pnpm fix` formats the code and `mise run check` runs what CI runs.
