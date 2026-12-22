@@ -1,0 +1,45 @@
+# Status lives on the project board, not in labels.
+
+# Areas
+- name: "area: core"
+  color: "0052cc"
+  description: "Rust core, bindings, mock server and fixtures"
+- name: "area: desktop"
+  color: "fbca04"
+  description: "Tauri desktop app"
+- name: "area: mobile"
+  color: "0e8a16"
+  description: "React Native mobile app"
+- name: "area: release"
+  color: "5319e7"
+  description: "CI, signing, packaging and updates"
+- name: "area: documentation"
+  color: "0366d6"
+  description: "Documentation and decisions"
+
+# Kinds of work
+- name: "type: prototype"
+  color: "d876e3"
+  description: "Throwaway code that answers a question"
+- name: "type: decision"
+  color: "bfd4f2"
+  description: "Ends with a document in docs/decisions"
+- name: "bug"
+  color: "d73a4a"
+  description: "Something does not work"
+
+# Priority
+- name: "priority: high"
+  color: "d93f0b"
+  description: "Blocks other work or a release"
+- name: "priority: low"
+  color: "c5def5"
+  description: "Nice to have"
+
+# Contributor guidance
+- name: "good first issue"
+  color: "7057ff"
+  description: "Good entry point for new contributors"
+- name: "help wanted"
+  color: "008672"
+  description: "Nobody has this skill or device yet"
