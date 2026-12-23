@@ -1,7 +1,7 @@
 ---
 title: Sync rules
 status: draft
-date: 2026-12-22
+date: 2026-12-23
 summary: What the core does when a file changes on WeBeep, on the device, or on both, and how it writes files safely.
 ---
 
@@ -57,6 +57,20 @@ one added, unless the contents can be matched.
 
 To detect changes, use `contenthash` when present, otherwise modification time and size. See
 [WeBeep API](webeep-api.md#files).
+
+## When something fails
+
+Proposed: a failure stops only what it affects.
+
+- A file that fails is marked as failed, with the reason, and the others continue. The same goes for a course that does not
+  load.
+- The whole sync stops only for a cause that affects every file: signed out, offline, WeBeep unavailable or storage full.
+- A sync with failures says so. It does not report success, or blame the connection for one bad file.
+
+v1 does the opposite: any failed file except a missing one (404)
+[cancels the rest](https://github.com/toto04/webeep-sync/blob/eabae4471b32660358c8bf95a985473f145d160a/src/modules/download.ts#L305-L317),
+and a server error on one file is shown as "cannot reach the server". Some users
+[traced a blocked sync to a single file](https://github.com/toto04/webeep-sync/issues/149).
 
 ## Writing files
 

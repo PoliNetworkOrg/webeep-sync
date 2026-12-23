@@ -1,7 +1,7 @@
 ---
 title: Existing WeBeep apps
 status: current
-date: 2026-12-21
+date: 2026-12-23
 evidence: source
 summary: The nine earlier apps compared, and what each one has that is worth learning from.
 ---
@@ -11,7 +11,8 @@ summary: The nine earlier apps compared, and what each one has that is worth lea
 The modern apps agree on how to sign in and disagree on almost everything else. The differences that matter are how safely
 each one writes files, and how much it does beyond files.
 
-This was a quick read of the code on 21 December 2026. Nothing was built or run, and the apps keep changing.
+This was a quick read of the code on 21 December 2026, with a few points checked again on 23 December. Nothing was built or
+run, and the apps keep changing.
 
 ## Overview
 
@@ -35,7 +36,7 @@ This was a quick read of the code on 21 December 2026. Nothing was built or run,
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Signs in with the mobile token | Yes | Yes | Yes | Yes | No | Yes | Variant |
 | Keeps local edits | No | No | Yes | Yes | ? | – | – |
-| Tells you when files are removed | No | No | Yes | Yes | ? | – | – |
+| Tells you when files are removed | No | No | Yes | Yes | ? | Yes | – |
 | Pages and assignments | No | No | Yes | ? | ? | ? | ? |
 | Background sync | Tray | Tray | No | Menu bar | Daemon | System refresh | No |
 | Announcements | Yes | Yes | Yes | ? | Yes | Yes | Yes |
@@ -56,10 +57,14 @@ token renewal.
 - **webeep-sync-rs:** an exact port of v1's folder layout, compared with the original on 1,710 inputs. The best
   specification of what v1 does.
 - **webeep-sync-v2:** the sync planner as a pure function, atomic writes, checked sign-in, pages, assignments and deadlines,
-  redacted diagnostics.
+  redacted diagnostics. It also groups courses by semester, using a study plan the student imports, and lists the links
+  teachers post.
 - **Beepbar:** a [written sync contract](https://github.com/T-vaccari/Beepbar/blob/main/docs/sync-behavior.en.md), scenario
   tests, moved-file detection, and performance budgets.
-- **beep-ios:** the reference for mobile features: background downloads, storage screen, widget, search, token renewal.
+- **beep-ios:** the reference for mobile features: background downloads, storage screen, widget, search, token renewal. It
+  looks up each course's semester in PoliMi's public course catalogue, and
+  [keeps files removed from WeBeep](https://github.com/mattiacolombomc/beep-ios/blob/main/docs/removed-files.md) in a group
+  of their own.
 - **myPoliFile:** a pure "open or download" model, close to what the mobile app should do by default.
 - **PoliDesk:** recording discovery already in Rust, useful if the add-on is built.
 

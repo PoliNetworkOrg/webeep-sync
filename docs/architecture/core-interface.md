@@ -30,4 +30,5 @@ The mock is next to them: see its [README](../../packages/ui-shared/README.md).
 2. Where do sign-in and settings go: here or in a second, platform-specific interface?
 3. How often can progress events fire without slowing React Native?
 4. Are the types written by hand or generated from Rust?
-5. How do conflicts appear? See [sync rules](sync-rules.md#conflicts).
+5. How do conflicts appear? See [sync rules](sync-rules.md#conflicts). `Item` cannot yet say that a file is in conflict, new
+   or updated, or removed from WeBeep, and there is no method to rename a course folder.
