@@ -38,8 +38,8 @@ Everything we know and have decided about the project. The tables below are gene
 | --- | --- | --- |
 | [0001 One repository, called WeBeep Sync](decisions/0001-one-repository.md) | accepted | Core, desktop, mobile and docs live together in PoliNetworkOrg/webeep-sync, a new repository with the original name. |
 | [0002 PoliMi only](decisions/0002-polimi-only.md) | accepted | The apps support WeBeep and no other Moodle site. |
-| [0003 Desktop on Tauri, React and Rust](decisions/0003-desktop-stack.md) | proposed | Build the desktop app with Tauri 2, a React UI and a Rust core. The kickoff call leaned this way. |
-| [0004 Mobile on React Native with Expo](decisions/0004-mobile-stack.md) | proposed | Build one mobile app for iOS and Android with React Native and Expo. The kickoff call leaned this way. |
+| [0003 Desktop on Tauri, React and Rust](decisions/0003-desktop-stack.md) | accepted | The desktop app is built with Tauri 2, a React UI and a Rust core. |
+| [0004 Mobile on React Native with Expo](decisions/0004-mobile-stack.md) | accepted | One mobile app for iOS and Android, built with React Native and Expo. |
 | [0005 Rust or TypeScript core on mobile](decisions/0005-mobile-core.md) | open | Two prototypes decide whether mobile uses the Rust core through native bindings or a TypeScript client. |
 | [0006 Share UI logic, write screens twice](decisions/0006-ui-sharing.md) | proposed | Desktop and mobile share hooks, states, strings and design tokens, but each has its own components. |
 | [0007 A real folder first, virtual filesystems later](decisions/0007-virtual-filesystems.md) | proposed | Version 1 has an in-app browser and a real synced folder on desktop. Virtual filesystems follow where they work well. |
