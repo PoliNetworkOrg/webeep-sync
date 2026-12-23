@@ -7,11 +7,15 @@ rust = { version = "1.100.1", components = "rustfmt,clippy" }
 description = "Rebuild the document index in docs/README.md"
 run = "node scripts/docs-check.mjs --write"
 
+[tasks.mock]
+description = "Start a mock WeBeep server with invented courses"
+run = "node fixtures/server.mjs"
+
 [tasks.check]
 description = "Everything CI runs"
 run = [
   "node scripts/docs-check.mjs",
-  "node --test \"scripts/*.test.mjs\"",
+  "node --test \"scripts/*.test.mjs\" \"fixtures/*.test.mjs\"",
   "cargo fmt --all --check",
   "cargo clippy --workspace --all-targets --locked -- -D warnings",
   "cargo test --workspace --locked",

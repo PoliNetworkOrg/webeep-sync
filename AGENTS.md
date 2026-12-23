@@ -17,6 +17,7 @@ phase, so most of what the docs describe does not exist yet. "v1" always means t
 | Path | Holds |
 | --- | --- |
 | `docs/` | Scope, architecture, decisions, research, prototype reports |
+| `fixtures/` | A mock WeBeep server with invented courses |
 | `crates/webeep-core/` | The shared Rust core (empty for now) |
 | `prototypes/` | Throwaway experiments, one folder each; never imported by product code |
 | `scripts/` | Repository tooling |
@@ -29,6 +30,7 @@ the first change that needs them, not before.
 ```sh
 mise install      # toolchain
 mise run check    # everything CI runs
+mise run mock     # a fake WeBeep to develop against
 mise run docs     # rebuild the index after adding a document or editing its header
 ```
 
