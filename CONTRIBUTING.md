@@ -14,8 +14,9 @@ mise run check
 ## Workflow
 
 1. Pick an issue from [Start here](https://github.com/orgs/PoliNetworkOrg/projects/12/views/2) on the project board, or open
-   one before starting something larger than a small fix. Assign yourself and move it to In Progress. When it closes, move
-   the issues it unblocks from Blocked to Ready.
+   one before starting something larger than a small fix. Assign yourself and move it to In Progress. Don't move issues
+   between Blocked and Ready by hand: set "blocked by" on the issue, and a
+   [workflow](.github/workflows/board-status.yml) updates the board when an issue closes or reopens, and once a day.
 2. Work on a branch and open a pull request against `main`. Drafts are welcome early.
 3. Use [conventional commits](https://www.conventionalcommits.org) for the pull request title: it becomes the commit.
 4. Someone else reviews it. Changes to the core or to its interface affect both apps, so tag people from both.

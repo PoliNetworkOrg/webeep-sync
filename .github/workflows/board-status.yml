@@ -1,0 +1,42 @@
+name: Board status
+# Has access to a token that can write to projects, and the repository is public: never add pull_request or
+# pull_request_target here, and never put text from an issue into a command.
+on:
+  issues:
+    types: [closed, reopened]
+  schedule:
+    - cron: "17 4 * * *" # no trigger exists for dependency changes, so this run picks them up
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only log what would change
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-status
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Set Blocked and Ready
+    if: github.repository == 'PoliNetworkOrg/webeep-sync' # forks have no credentials
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0, pinned: it gets the key
+        id: app
+        with:
+          app-id: ${{ secrets.BOARD_APP_ID }}
+          private-key: ${{ secrets.BOARD_APP_PRIVATE_KEY }}
+          permission-organization-projects: ${{ inputs.dry_run && 'read' || 'write' }}
+          permission-issues: read
+      - run: node scripts/board-status.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
