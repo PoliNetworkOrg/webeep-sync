@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": { "includes": ["packages/**"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "overrides": [
+    {
+      // ui-shared runs in a web view and in React Native, so it can't depend on either.
+      "includes": ["packages/ui-shared/**", "!**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "correctness": { "noNodejsModules": "error" },
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "react-dom",
+                      "react-dom/**",
+                      "react-native",
+                      "react-native/**",
+                      "react-native-*",
+                      "expo",
+                      "expo/**",
+                      "expo-*",
+                      "@expo/**",
+                      "@tauri-apps/**"
+                    ],
+                    "message": "ui-shared must work on both desktop and mobile. Put this code in the app."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

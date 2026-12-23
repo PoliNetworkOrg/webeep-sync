@@ -2,7 +2,7 @@
 
 ## Setup
 
-You need Git and [mise](https://mise.jdx.dev), which installs the pinned Node and Rust versions.
+You need Git and [mise](https://mise.jdx.dev), which installs the pinned Node, pnpm and Rust versions.
 
 ```sh
 git clone https://github.com/PoliNetworkOrg/webeep-sync.git

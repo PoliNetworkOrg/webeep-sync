@@ -1,0 +1,16 @@
+{
+  "name": "webeep-sync",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.7",
+  "scripts": {
+    "lint": "biome ci",
+    "fix": "biome check --write",
+    "typecheck": "pnpm --filter \"./packages/**\" typecheck",
+    "test": "pnpm --filter \"./packages/**\" test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "typescript": "7.1.2"
+  }
+}

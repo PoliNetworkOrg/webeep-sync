@@ -27,7 +27,7 @@ Everything we know and have decided about the project. The tables below are gene
 
 | Document | Status | Summary |
 | --- | --- | --- |
-| [Core interface](architecture/core-interface.md) | draft | First sketch of the TypeScript contract between the UI and the core, with the questions to settle before using it. |
+| [Core interface](architecture/core-interface.md) | draft | The draft TypeScript contract between the UI and the core, where to find it, and the questions still to settle. |
 | [Architecture overview](architecture/overview.md) | draft | The parts of the system, what each one is responsible for, and what depends on decisions still open. |
 | [Sync rules](architecture/sync-rules.md) | draft | What the core does when a file changes on WeBeep, on the device, or on both, and how it writes files safely. |
 | [WeBeep API](architecture/webeep-api.md) | draft | How the apps sign in to WeBeep, which web service functions they use, and what is known about files and errors. |

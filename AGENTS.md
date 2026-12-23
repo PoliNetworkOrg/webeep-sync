@@ -19,6 +19,7 @@ phase, so most of what the docs describe does not exist yet. "v1" always means t
 | `docs/` | Scope, architecture, decisions, research, prototype reports |
 | `fixtures/` | A mock WeBeep server with invented courses |
 | `crates/webeep-core/` | The shared Rust core (empty for now) |
+| `packages/ui-shared/` | The draft core interface and its mock, for both apps |
 | `prototypes/` | Throwaway experiments, one folder each; never imported by product code |
 | `scripts/` | Repository tooling |
 

@@ -1,8 +1,8 @@
 ---
 title: Core interface
 status: draft
-date: 2026-12-22
-summary: First sketch of the TypeScript contract between the UI and the core, with the questions to settle before using it.
+date: 2026-12-23
+summary: The draft TypeScript contract between the UI and the core, where to find it, and the questions still to settle.
 ---
 
 # Core interface
@@ -16,50 +16,10 @@ choice between [Rust and TypeScript on mobile](../decisions/0005-mobile-core.md)
 | Tauri commands | Desktop |
 | Expo module or TypeScript client | Mobile |
 
-## Sketch
+## Draft
 
-A starting point for discussion, not agreed.
-
-```ts
-type ItemId = string; // opaque and stable across renames
-
-interface Item {
-  id: ItemId;
-  parentId: ItemId | null; // null for a course
-  kind: "course" | "folder" | "file";
-  name: string;
-  size: number | null; // null when unknown, and for folders
-  modifiedAt: number | null; // Unix milliseconds
-  local: "none" | "partial" | "complete";
-  kept: "no" | "self" | "inherited";
-  transfer: Transfer | null;
-}
-
-type Transfer =
-  | { state: "queued" }
-  | { state: "running"; received: number; total: number | null }
-  | { state: "failed"; error: CoreError };
-
-type CoreError = {
-  code: "signed-out" | "offline" | "webeep-unavailable" | "not-found" | "storage-full" | "unknown";
-  message: string; // for logs; the UI translates the code
-};
-
-interface WebeepCore {
-  courses(): Promise<Item[]>;
-  children(id: ItemId): Promise<Item[]>;
-  search(text: string): Promise<Item[]>;
-  refresh(id?: ItemId): Promise<void>;
-
-  download(id: ItemId): Promise<void>; // resolves when queued
-  cancel(id: ItemId): Promise<void>;
-  removeLocal(id: ItemId): Promise<void>;
-  setKept(id: ItemId, kept: boolean): Promise<void>;
-  localPath(id: ItemId): Promise<string | null>;
-
-  subscribe(listener: (change: { ids: ItemId[] }) => void): () => void;
-}
-```
+The types are in [core.ts](../../packages/ui-shared/src/core.ts). They are a starting point for discussion, not agreed.
+The mock is next to them: see its [README](../../packages/ui-shared/README.md).
 
 `local` and `kept` are separate on purpose: see [item states](../product/item-states.md#two-facts-one-label).
 
