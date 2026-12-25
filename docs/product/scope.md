@@ -1,7 +1,7 @@
 ---
 title: Scope
 status: draft
-date: 2026-12-22
+date: 2026-12-23
 summary: Who the apps are for, what version 1 does, and what stays out.
 ---
 
@@ -45,4 +45,6 @@ News features come after files work well on both apps.
 ## Open questions
 
 - Must the new app reproduce v1's folder layout exactly? See [decision 0011](../decisions/0011-v1-folder-layout.md).
-- Does semester grouping belong in version 1? It makes the course list readable, but needs data WeBeep does not give.
+- Does semester grouping belong in version 1? It makes the course list readable, but WeBeep does not give the data. Two
+  earlier apps [get it elsewhere](../research/existing-apps.md#what-to-learn-from-each).
+- When a new course appears, does desktop sync it without asking? v1 has a setting for this, on by default.
